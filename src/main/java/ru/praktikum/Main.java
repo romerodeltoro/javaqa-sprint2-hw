@@ -4,6 +4,7 @@ import ru.praktikum.model.Apple;
 import ru.praktikum.model.Food;
 import ru.praktikum.model.Meat;
 import ru.praktikum.model.constants.Colour;
+import ru.praktikum.service.ShoppingCart;
 
 public class Main {
     public static void main( String[] args ) {
@@ -13,11 +14,11 @@ public class Main {
         Apple greenApple = new Apple(8, 60.0, Colour.GREEN);
 
         Food[] products = {meat, redApple, greenApple};
-        ru.practicum.service.ShoppingCart cart = new ru.practicum.service.ShoppingCart(products);
+        ShoppingCart cart = new ShoppingCart(products);
 
-        System.out.println("Общая сумма без скидки: " + cart.calculateTotalPrice() + " руб.");
-        System.out.println("Общая сумма со скидкой: " + cart.calculateTotalPriceWithDiscount() + " руб.");
-        System.out.println("Сумма вегетарианских продуктов без скидки: " + cart.calculateTotalVegetarianPrice() + " руб.");
+        System.out.println(String.format("Общая сумма без скидки: %s  руб.", cart.calculateTotalPrice()));
+        System.out.println(String.format("Общая сумма со скидкой: %s руб.", cart.calculateTotalPriceWithDiscount()));
+        System.out.println(String.format("Сумма вегетарианских продуктов без скидки: %s руб", cart.calculateTotalVegetarianPrice()));
 
     }
 }

@@ -1,4 +1,4 @@
-package ru.practicum.service;
+package ru.praktikum.service;
 
 import ru.praktikum.model.Food;
 
